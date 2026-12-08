@@ -2,7 +2,6 @@
 
 ## What the code does
 
-<!-- Replace this comment with your explanation of the split_bill data flow. -->
 split_bill` divides a restaurant bill, including a tip, among a number of people and returns each person's share in dollars and cents.
 
 The data flow, step by step:
@@ -17,7 +16,6 @@ The key point is that rounding happens on the per-person share, and then that sh
 
 ## Baseline evidence
 
-<!-- Replace this comment with the command you ran and what its result established. -->
 Command I ran: python -m pytest -q
 
 Result: 7 passed in 0.02s
@@ -29,7 +27,7 @@ What they do not establish: correct splitting for a positive total, tip handling
 
 ## Hypothesis
 
-<!-- Replace this comment with a specific, falsifiable explanation for the reported cent mismatch. -->
+
 When the rounded total cannot be divided evenly into whole cents, the returned shares will not add up to that total, because each share is rounded separately and then repeated.
 
 Predictions a test could check, using no tip:
