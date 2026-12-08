@@ -13,7 +13,12 @@ def split_bill(
     people: int,
     tip_percent: Decimal | str | int | float = 0,
 ) -> list[Decimal]:
-    """Return shares of a subtotal plus tip, each rounded to cents."""
+    """Return shares of a subtotal plus tip, each rounded to cents.
+
+    The total is rounded to cents once, then divided in whole cents. Any
+    leftover cents go to the first people, one each, so the shares always
+    add up to the rounded total.
+    """
     if isinstance(people, bool) or not isinstance(people, int) or people <= 0:
         raise ValueError("people must be a positive integer")
 
@@ -26,6 +31,12 @@ def split_bill(
 
     tip = subtotal_amount * tip_rate / ONE_HUNDRED
     total = (subtotal_amount + tip).quantize(CENT, rounding=ROUND_HALF_UP)
-    share = (total / people).quantize(CENT, rounding=ROUND_HALF_UP)
 
-    return [share] * people
+    total_cents = int(total * ONE_HUNDRED)
+    base_cents, remainder = divmod(total_cents, people)
+
+    shares = []
+    for index in range(people):
+        share_cents = base_cents + (1 if index < remainder else 0)
+        shares.append((Decimal(share_cents) / ONE_HUNDRED).quantize(CENT))
+    return shares
